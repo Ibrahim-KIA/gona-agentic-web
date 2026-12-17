@@ -1,0 +1,61 @@
+{
+  "brand": "Tsiro Agro Inputs (demo)",
+  "networks": [
+    {
+      "name": "tsiro_agro_inputs",
+      "front_man": "tsiro_shop",
+      "hocon": "./tsiro_agro_inputs.network.json",
+      "description": "Ask a demo agro-dealer in Samaru, Zaria what it stocks for a crop problem, at what price, and reserve an item to collect and pay at the shop.",
+      "tags": ["agentified-website", "agriculture", "nigeria", "agro-dealer", "demo"],
+      "sample_queries": [
+        "What do you have for fall armyworm on maize, and how much is it?",
+        "Do you have storage bags for beans? I need 4.",
+        "Reserve 2 bottles of neem oil for Saturday under the name Musa.",
+        "Cancel reservation TS-7KQM.",
+        "How much insecticide should I put in a 16 litre sprayer?",
+        "Can you deliver to Funtua?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Shares its stock reads with any agent website through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tsiro_agro_inputs",
+    "front_man": "tsiro_shop",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#8a4b12" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "tsiro_agro_inputs", "front_man": "tsiro_shop", "aliases": ["tsiro_agro_inputs", "tsiro_shop"], "url": "tsiro_agro_inputs" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_shop_state", "find_inputs", "get_product", "reserve_for_pickup", "cancel_pickup"]
+  }
+}

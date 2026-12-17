@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gona_pest_watch",
+      "front_man": "pest_watch",
+      "aliases": [
+        "gona_pest_watch",
+        "pest_watch"
+      ],
+      "url": "gona_pest_watch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

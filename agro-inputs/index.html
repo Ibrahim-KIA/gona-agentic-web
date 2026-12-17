@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tsiro Agro Inputs (demo shop): stock, prices and pickup</title>
+  <meta name="description" content="A demo agro-dealer for the Gona Farm Desk agentic web demo. Search stock and prices, and reserve inputs to collect at the shop.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-banner"><div class="wrap" id="demo-notice">Demo shop. Prices and stock are examples, and no real goods are sold or held.</div></div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Agro-dealer · open agentic website</p>
+      <h1>Tsiro Agro Inputs</h1>
+      <p class="lede">Storage bags, biological and registered crop protection, protective gear, improved seed and fertiliser, sold by type, never by brand. Reserve online, then collect and pay at the shop. <em>Tsiro</em> means sprout in Hausa.</p>
+      <p class="small" style="color:#fff;opacity:.9" id="shop-facts"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card" aria-labelledby="find-heading">
+        <h2 id="find-heading">What does your crop need?</h2>
+        <form id="find-form">
+          <label for="need">Pest, disease or product</label>
+          <input id="need" name="need" required placeholder="For example: fall armyworm, storage bags, late blight">
+          <button type="submit">Search the stock</button>
+        </form>
+        <div id="find-result" aria-live="polite"></div>
+      </article>
+
+      <article class="card" aria-labelledby="reserve-heading">
+        <h2 id="reserve-heading">Reserve for pickup</h2>
+        <form id="reserve-form">
+          <label for="product">Product</label>
+          <select id="product" name="product_id" required></select>
+          <label for="quantity">How many</label>
+          <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+          <label for="pickup">Pickup day</label>
+          <select id="pickup" name="pickup_day" required></select>
+          <label for="first-name">First name</label>
+          <input id="first-name" name="first_name" maxlength="40" autocomplete="given-name" required>
+          <button type="submit">Reserve</button>
+        </form>
+        <div id="reserve-result" aria-live="polite"></div>
+        <p class="small" id="pickup-rules"></p>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="mine-heading">
+      <h2 id="mine-heading">My reservations</h2>
+      <p class="small">Kept in this browser only.</p>
+      <ul id="mine" class="list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="stock-heading">
+      <h2 id="stock-heading">Stock and prices</h2>
+      <table class="stock">
+        <thead><tr><th>Product</th><th>Type</th><th class="num">Price</th><th class="num">In stock</th></tr></thead>
+        <tbody id="stock"></tbody>
+      </table>
+      <p class="small" id="advice-rule"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the shop</h2>
+      <p>Say what your crop needs in your own words. The shop's assistant searches the stock, gives prices and can reserve an item for you. Other agent websites, such as Gona Farm Desk, can ask it about stock and prices too.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm a reservation before it is made.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap small">
+    <p>Tsiro Agro Inputs is a demo shop made for the Gona Farm Desk entry to the Open Agentic Web hackathon. It is not a real business. Real crop protection products must be registered in Nigeria; always follow the label and wear protective gear.</p>
+  </footer>
+</body>
+</html>

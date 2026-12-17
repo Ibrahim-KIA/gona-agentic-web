@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gona Farm Desk: crop problems, spray timing and early warning</title>
+  <meta name="description" content="A free crop-problem desk for Nigerian farmers and the people who help them, with an open agentic assistant that runs in your browser.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Open agentic website</p>
+      <h1>Gona Farm Desk</h1>
+      <p class="lede">Find the likely cause of a crop problem, the cheap and safe first steps, and whether today is a good day to spray. For Nigerian farmers and the extension workers, agro-dealers and cooperative leaders who help them. <em>Gona</em> means farm in Hausa.</p>
+      <p class="phone" id="phone-line" hidden></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check a crop problem</h2>
+        <form id="check-form">
+          <label for="crop">Crop</label>
+          <select id="crop" name="crop" required></select>
+          <label for="symptoms">What do you see?</label>
+          <textarea id="symptoms" name="symptoms" rows="3" required placeholder="For example: holes in the leaves and wet sawdust in the funnel"></textarea>
+          <button type="submit">Check</button>
+        </form>
+        <div id="check-result" aria-live="polite"></div>
+      </article>
+
+      <article class="card" aria-labelledby="spray-heading">
+        <h2 id="spray-heading">Is it a good time to spray?</h2>
+        <form id="spray-form">
+          <label for="place">Town, village or LGA</label>
+          <input id="place" name="place" required placeholder="For example: Zaria">
+          <button type="submit">Check the weather</button>
+        </form>
+        <div id="spray-result" aria-live="polite"></div>
+        <p class="small">Forecast from Open-Meteo. Spraying before rain washes it off; spraying in wind drifts onto people and neighbours' crops.</p>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="notebook-heading">
+      <h2 id="notebook-heading">My farm notebook</h2>
+      <p class="small">Cases you save stay in this browser only.</p>
+      <ul id="notebook" class="list"></ul>
+    </section>
+
+    <section class="card partners" aria-labelledby="partners-heading">
+      <h2 id="partners-heading">Partner sites</h2>
+      <p>The assistant below can ask these sites' own assistants, after you agree on a card each time.</p>
+      <ul class="list">
+        <li><a id="link-inputs" href="#">Tsiro Agro Inputs</a>: a demo agro-dealer with hermetic storage bags, neem and Bt products, registered pesticides, improved seed and protective gear.</li>
+        <li><a id="link-watch" href="#">Gona Pest Watch</a>: a demo board of recent pest reports, where you can report one.</li>
+      </ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Gona</h2>
+      <p>Describe the problem in your own words. Gona's crop doctor and weather advisor check the guide and the forecast, and Gona can ask the agro-dealer and the pest watch for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens, and you agree before Gona contacts another site.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap small">
+    <p>Gona Farm Desk gives general guidance from a description, not a diagnosis. It never gives chemical doses: use a product registered in Nigeria for the pest and follow its label. For serious or spreading problems, contact your state ADP or an extension officer. If someone has swallowed or breathed in a farm chemical, get medical help at once and call 112.</p>
+    <p>Crop guide written from published extension guidance (FAO, IITA, CABI Plantwise, Nigerian ADP material). The partner shops and reports are demo data. Open source under the MIT licence.</p>
+  </footer>
+</body>
+</html>

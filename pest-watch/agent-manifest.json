@@ -1,0 +1,61 @@
+{
+  "brand": "Gona Pest Watch (demo)",
+  "networks": [
+    {
+      "name": "gona_pest_watch",
+      "front_man": "pest_watch",
+      "hocon": "./gona_pest_watch.network.json",
+      "description": "Ask a demo community board which crop pests and diseases farmers reported near a Nigerian town in the last two weeks, and report a case so neighbours are warned.",
+      "tags": ["agentified-website", "agriculture", "nigeria", "early-warning", "demo"],
+      "sample_queries": [
+        "Has anyone near Zaria reported fall armyworm this week?",
+        "What pests are farmers reporting around Kano?",
+        "Report tomato leaf miner on my tomatoes near Samaru.",
+        "Remove my report R-K3Z9P.",
+        "Is the armyworm on my farm the same one my neighbour has?",
+        "Can you send an extension officer to my farm?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Shares its report reads with any agent website, and its report window with Gona Farm Desk only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gona_pest_watch",
+    "front_man": "pest_watch",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#7a2e1f" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "gona_pest_watch", "front_man": "pest_watch", "aliases": ["gona_pest_watch", "pest_watch"], "url": "gona_pest_watch" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_watch_state", "reports_near", "add_report", "remove_report", "submit_report"]
+  }
+}

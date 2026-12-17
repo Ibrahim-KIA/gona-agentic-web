@@ -1,0 +1,13 @@
+{
+  "name": "gona-agentic-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gona Farm Desk and its two demo partner sites, built on the Open Agentic Web specification.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tools/build.py && node --test test/*.test.js && node --test \"farm-desk/tests/*.test.mjs\" && node --test \"agro-inputs/tests/*.test.mjs\" && node --test \"pest-watch/tests/*.test.mjs\"",
+    "serve": "python3 tools/serve.py"
+  }
+}

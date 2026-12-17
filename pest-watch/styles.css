@@ -1,0 +1,114 @@
+:root { --ink:#2b1612; --muted:#6a5550; --line:#eddcd6; --bg:#fbf7f5; --card:#fff; --green:#7a2e1f; --leaf:#9a4330; --warn:#a4321f; --amber:#9a6200; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green); }
+.hero { background: linear-gradient(135deg, #3f150d, #7a2e1f 60%, #a8503a); color: #fff; padding: 40px 0 34px; }
+.hero h1 { margin: 4px 0 8px; font-size: 36px; letter-spacing: -0.5px; }
+.eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; opacity: .8; }
+.lede { max-width: 760px; margin: 0; opacity: .95; }
+.phone { display: inline-block; margin-top: 16px; background: #fff; color: #3f150d; font-weight: 700; padding: 8px 14px; border-radius: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0 18px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 12px; font-size: 19px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+select, input, textarea { width: 100%; padding: 9px 10px; border: 1px solid #dfc5bd; border-radius: 9px; font: inherit; background: #fff; }
+button { margin-top: 12px; background: var(--green); color: #fff; border: 0; border-radius: 9px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: #5e2216; }
+button.ghost { background: #f8ebe7; color: var(--green); margin-top: 6px; padding: 5px 10px; font-weight: 600; }
+button.ghost:hover { background: #f1d8d0; }
+.match { border-top: 1px solid var(--line); padding: 10px 0; }
+.match summary { cursor: pointer; }
+.match ul { margin: 4px 0 8px 18px; padding: 0; }
+.pill { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: #f8ebe7; color: var(--green); margin-left: 6px; }
+.pill.high { background: #fbe9e5; color: var(--warn); }
+.pill.medium { background: #fff3dc; color: var(--amber); }
+.warn { color: var(--warn); }
+.note { background: #fff7e6; border: 1px solid #f0d9a8; padding: 8px 10px; border-radius: 9px; }
+.small { font-size: 13px; color: var(--muted); }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border: 0; }
+footer { padding: 10px 20px 40px; }
+
+/* Assistant layout (from the agentify-website skill's assistant.css), in the board's red. */
+.assistant { margin-top: 30px; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #2b1612;
+  --ns-primary: #7a2e1f;
+  --ns-accent: #5e2216;
+  --ns-border: #e8d3cc;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #faf0ec;
+  --ns-muted: #6a5550;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 680px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+/* Board pages */
+.demo-banner { background: #fff4d6; border-bottom: 1px solid #ecd9a0; color: #5b4300; padding: 8px 0; font-size: 14px; }
+.bars { list-style: none; margin: 0; padding: 0; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) 140px 28px; gap: 8px; align-items: center; padding: 5px 0; }
+.bar { height: 10px; border-radius: 99px; background: var(--green); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+/* Report window (bridge/report-window.js) */
+main.write-window, body > main { max-width: 640px; }
+.intro h1 { font-size: 22px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0; }
+.field-error { color: var(--warn); font-size: 14px; margin: 4px 0 0; }
+.actions { display: flex; gap: 10px; }
+button.secondary { background: #eee; color: var(--ink); }
+.confirmation h2 { color: var(--green); }
+header .brand { display: block; padding: 14px 20px; font-weight: 700; color: #fff; background: var(--green); }
+fieldset { border: 0; padding: 0; margin: 0; }

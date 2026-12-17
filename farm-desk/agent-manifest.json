@@ -1,0 +1,64 @@
+{
+  "brand": "Gona Farm Desk",
+  "networks": [
+    {
+      "name": "gona_farm_desk",
+      "front_man": "gona_desk",
+      "hocon": "./gona_farm_desk.network.json",
+      "description": "Describe a crop problem: Gona finds the likely cause in the crop guide, gives safe first steps, checks if today is good for spraying, and can ask a local agro-dealer and the pest watch for you.",
+      "tags": ["agentified-website", "agriculture", "nigeria", "crop-health"],
+      "sample_queries": [
+        "My maize leaves have ragged holes and there is wet sawdust in the funnel. I farm near Zaria.",
+        "Is it a good time to spray my tomatoes in Funtua this evening?",
+        "Where can I buy PICS bags for my beans, and how much are they?",
+        "Have other farmers near Zaria reported fall armyworm this week?",
+        "Save this case to my notebook.",
+        "How many millilitres of insecticide should I mix in my knapsack sprayer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8082",
+    "http://localhost:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Tsiro Agro Inputs and Gona Pest Watch, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gona_farm_desk",
+    "front_man": "gona_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#1f6b3a" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "gona_farm_desk", "front_man": "gona_desk", "aliases": ["gona_farm_desk", "gona_desk"], "url": "gona_farm_desk" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_desk_state", "diagnose_crop_problem", "get_problem_details", "farm_weather", "save_to_notebook", "remove_from_notebook"]
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gona Pest Watch (demo board): recent pest reports near you</title>
+  <meta name="description" content="A demo community board of crop pest and disease reports for the Gona Farm Desk agentic web demo. See what farmers nearby reported, and report a case.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="demo-banner"><div class="wrap" id="demo-notice">Demo board. The seeded reports are examples, not real sightings.</div></div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Early warning · open agentic website</p>
+      <h1>Gona Pest Watch</h1>
+      <p class="lede" id="covers">Farmers' reports of crop pests and diseases, so neighbours and extension workers see outbreaks early.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card" aria-labelledby="near-heading">
+        <h2 id="near-heading">What was reported near me?</h2>
+        <form id="near-form">
+          <label for="near-place">Town or LGA</label>
+          <input id="near-place" name="place" required placeholder="For example: Zaria">
+          <label for="near-crop">Crop (optional)</label>
+          <select id="near-crop" name="crop"></select>
+          <button type="submit">Show reports</button>
+        </form>
+        <div id="near-result" aria-live="polite"></div>
+      </article>
+
+      <article class="card" aria-labelledby="report-heading">
+        <h2 id="report-heading">Report a case</h2>
+        <form id="report-form">
+          <label for="report-crop">Crop</label>
+          <select id="report-crop" name="crop" required></select>
+          <label for="report-problem">Likely problem</label>
+          <select id="report-problem" name="problem_id" required></select>
+          <label for="report-place">Nearest town or LGA</label>
+          <input id="report-place" name="place" required placeholder="For example: Giwa">
+          <label for="report-note">Anything else you saw (optional)</label>
+          <input id="report-note" name="note" maxlength="200">
+          <button type="submit">Send report</button>
+        </form>
+        <div id="report-result" aria-live="polite"></div>
+        <p class="small" id="how-reports-work"></p>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="totals-heading">
+      <h2 id="totals-heading">Farmers reporting, last 14 days</h2>
+      <ul id="totals" class="bars"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">Latest reports</h2>
+      <ul id="latest" class="list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the board</h2>
+      <p>Ask what was reported near a town, or report a case in your own words. Other agent websites, such as Gona Farm Desk, can ask this board too, and can send a report that you check in this board's own window.</p>
+      <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. Reports never hold a name or phone number.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap small">
+    <p>Gona Pest Watch is a demo board made for the Gona Farm Desk entry to the Open Agentic Web hackathon. Reports are not checked by an expert. For a serious or spreading problem, contact your state ADP or an extension officer.</p>
+  </footer>
+</body>
+</html>

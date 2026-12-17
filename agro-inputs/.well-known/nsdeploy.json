@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tsiro_agro_inputs",
+      "front_man": "tsiro_shop",
+      "aliases": [
+        "tsiro_agro_inputs",
+        "tsiro_shop"
+      ],
+      "url": "tsiro_agro_inputs"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
