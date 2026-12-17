@@ -9,16 +9,8 @@
 
 1. Register on the Devpost page and accept its rules.
 2. Get a model key for testing: hosted Otari (the sites' default) offers hackathon credits; OpenRouter also works.
-3. Make a public GitHub repository and upload the project folder (everything in the zip). The MIT licence names WSTAR Technologies Ltd.
-4. Host the three sites (about 10 minutes on Cloudflare Pages; you already have a Cloudflare account). From the project folder:
-    ```
-    python3 tools/build.py --dist dist --farm https://gona-farm-desk.pages.dev --agro https://tsiro-agro-inputs.pages.dev --pest https://gona-pest-watch.pages.dev
-    npx wrangler login
-    npx wrangler pages deploy dist/farm-desk --project-name gona-farm-desk
-    npx wrangler pages deploy dist/agro-inputs --project-name tsiro-agro-inputs
-    npx wrangler pages deploy dist/pest-watch --project-name gona-pest-watch
-    ```
-    If a pages.dev name is taken, pick another, use it in both the build and the deploy line, and build again.
+3. Done: the code is public at https://github.com/Ibrahim-KIA/gona-agentic-web (MIT licence, WSTAR Technologies Ltd).
+4. Done: the three sites are live on Vercel's free plan (https://gona-farm-desk.vercel.app, https://tsiro-agro-inputs.vercel.app, https://gona-pest-watch.vercel.app). Each push to the repository redeploys them.
 5. Open the farm desk, connect your model in **AI model settings**, and run the demo conversation below once before recording.
 6. Record the video (script below), upload it to YouTube as public, and paste the Devpost text.
 7. Press Submit before 11 January, 5 PM Lagos. Leave the sites up until 18 January.
@@ -31,7 +23,7 @@ Optional: the specification's repository keeps a list of agentic websites (docs/
 
 **Tagline:** A crop doctor for Nigerian farmers whose agents ask the local agro-dealer and the pest watch for you, with your consent.
 
-**Website:** https://gona-farm-desk.pages.dev (partners: https://tsiro-agro-inputs.pages.dev and https://gona-pest-watch.pages.dev)
+**Website:** https://gona-farm-desk.vercel.app (partners: https://tsiro-agro-inputs.vercel.app and https://gona-pest-watch.vercel.app)
 
 **Inspiration**
 I study mechatronics at Ahmadu Bello University in Zaria, in the middle of Nigeria's maize, tomato and sorghum belt. When a farmer here sees holes in maize leaves, three separate questions follow: what is it, where can I buy something safe for it, and is it spreading near me? Today the answers sit with three different people: an extension officer, the agro-dealer in town and the neighbours. The agentic web lets each of them keep their own website and their own agent, and still answer together.
@@ -58,7 +50,7 @@ Splitting one assistant into a front agent and narrow specialists made the answe
 **What's next**
 Real agro-dealers and a state Agricultural Development Programme running their own sites; Hausa, Yoruba and Igbo; and linking Gona Line, my voice line for farmers without smartphones, so phone reports appear on the pest watch.
 
-**Built with:** Open Agentic Web specification and browser runtime, Neuro SAN agent networks (HOCON), Otari, JavaScript, HTML, CSS, Open-Meteo, Cloudflare Pages.
+**Built with:** Open Agentic Web specification and browser runtime, Neuro SAN agent networks (HOCON), Otari, JavaScript, HTML, CSS, Open-Meteo, Vercel.
 
 **Built during the hackathon?** Yes. All code was written in December 2026.
 

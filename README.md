@@ -50,19 +50,22 @@ Tests (Node 22 or newer): `npm test` builds the sites and runs 29 tests. 14 chec
 
 ## Host it
 
-Each site is static. Build with the hosted addresses, then upload each folder of `dist/` to its own domain on a host that reads `_headers` files (Cloudflare Pages or Netlify):
+The three sites are live on Vercel's free plan, one project each, all built from this repository:
+
+- Farm desk: https://gona-farm-desk.vercel.app
+- Agro-dealer (partner): https://tsiro-agro-inputs.vercel.app
+- Pest watch (partner): https://gona-pest-watch.vercel.app
+
+Each Vercel project runs the same build command with its own output folder (`dist/farm-desk`, `dist/agro-inputs`, `dist/pest-watch`):
 
 ```
 python3 tools/build.py --dist dist \
-  --farm https://gona-farm-desk.pages.dev \
-  --agro https://tsiro-agro-inputs.pages.dev \
-  --pest https://gona-pest-watch.pages.dev
-npx wrangler pages deploy dist/farm-desk --project-name gona-farm-desk
-npx wrangler pages deploy dist/agro-inputs --project-name tsiro-agro-inputs
-npx wrangler pages deploy dist/pest-watch --project-name gona-pest-watch
+  --farm https://gona-farm-desk.vercel.app \
+  --agro https://tsiro-agro-inputs.vercel.app \
+  --pest https://gona-pest-watch.vercel.app
 ```
 
-The `_headers` file sends `Access-Control-Allow-Origin: *` on the public agent files only, and the sandbox worker's Content-Security-Policy, as the specification's hosting notes require. Nothing blocks framing of `bridge/`.
+`vercel.json` sends `Access-Control-Allow-Origin: *` on the public agent files and the sandbox worker's Content-Security-Policy, as the specification's hosting notes require. The build also writes a `_headers` file with the same rules for hosts that read it (Cloudflare Pages or Netlify). Nothing blocks framing of `bridge/`.
 
 ## Data and privacy
 
